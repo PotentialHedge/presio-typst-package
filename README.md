@@ -9,16 +9,16 @@ Vimeo) and **HTML animations** to PDF slides so they can be presented with the
 only contributes two functions; layout and slide flow are up to your existing
 template.
 
-[![Present the Touying demo](https://img.shields.io/badge/Present%20the%20Touying%20demo-7C3AED)](https://presio.xyz/present?from=https://github.com/benedict-armstrong/presio-typst-package/blob/v0.3.0/examples/touying/example.pdf)
-[![Present the polylux demo](https://img.shields.io/badge/Present%20the%20polylux%20demo-7C3AED)](https://presio.xyz/present?from=https://github.com/benedict-armstrong/presio-typst-package/blob/v0.3.0/examples/polylux/example.pdf)
-[![Present the HTML animation demo](https://img.shields.io/badge/Present%20the%20HTML%20animation%20demo-7C3AED)](https://presio.xyz/present?from=https://github.com/benedict-armstrong/presio-typst-package/blob/v0.3.0/examples/html-animation/example.pdf)
-[![Present the workshop demo](https://img.shields.io/badge/Present%20the%20workshop%20demo-7C3AED)](https://presio.xyz/present?from=https://github.com/benedict-armstrong/presio-typst-package/blob/v0.3.0/examples/workshop/example.pdf)
-[![Present the plain demo](https://img.shields.io/badge/Present%20the%20plain%20demo-7C3AED)](https://presio.xyz/present?from=https://github.com/benedict-armstrong/presio-typst-package/blob/v0.3.0/examples/plain/example.pdf)
+[![Present the Touying demo](https://img.shields.io/badge/Present%20the%20Touying%20demo-7C3AED)](https://presio.xyz/present?from=https://github.com/benedict-armstrong/presio-typst-package/blob/v0.4.0/examples/touying/example.pdf)
+[![Present the polylux demo](https://img.shields.io/badge/Present%20the%20polylux%20demo-7C3AED)](https://presio.xyz/present?from=https://github.com/benedict-armstrong/presio-typst-package/blob/v0.4.0/examples/polylux/example.pdf)
+[![Present the HTML animation demo](https://img.shields.io/badge/Present%20the%20HTML%20animation%20demo-7C3AED)](https://presio.xyz/present?from=https://github.com/benedict-armstrong/presio-typst-package/blob/v0.4.0/examples/html-animation/example.pdf)
+[![Present the workshop demo](https://img.shields.io/badge/Present%20the%20workshop%20demo-7C3AED)](https://presio.xyz/present?from=https://github.com/benedict-armstrong/presio-typst-package/blob/v0.4.0/examples/workshop/example.pdf)
+[![Present the plain demo](https://img.shields.io/badge/Present%20the%20plain%20demo-7C3AED)](https://presio.xyz/present?from=https://github.com/benedict-armstrong/presio-typst-package/blob/v0.4.0/examples/plain/example.pdf)
 
 ## Install
 
 ```typ
-#import "@preview/presio:0.3.0": media, speaker-notes
+#import "@preview/presio:0.4.0": media, speaker-notes
 ```
 
 Requires Typst 0.15 or newer (for the file `path` type). Users on Typst
@@ -173,6 +173,7 @@ seconds per megabyte. Note that Typst's HTML export leaves out anything inside
 | `interactive`  | `true`  | HTML animations: clicks, drags and hovers reach the page.                                                   |
 | `duration`     | `none`  | HTML animations: length in seconds, for the scrubber and looping. Measured from CSS animations when omitted and those are all it runs. |
 | `poster-at`    | `none`  | HTML animations: the moment (seconds) Presio uses as its preview in thumbnails, the next-slide view and PDFs downloaded from Presio. Defaults to near the end, or 2 s in when open-ended. |
+| `keyframes`    | `()`    | Video files and HTML animations: moments (seconds) the presenter's next / previous step through before changing slide. Next plays on to the next keyframe and stops; after the last it plays the rest, and the next press moves on. Previous goes back one. An HTML page can declare its own with `<meta name="presio-keyframes" content="2, 4">` or `presio.keyframes([2, 4])`; ones given here win. |
 
 ## Supported media types
 
@@ -207,6 +208,8 @@ Common fields: `kind`, `slide`, `id`, `mime`, `x_pt`, `y_pt`, `w_pt`, `h_pt`,
 | `vimeo`   | `url`, `video_id`                |
 | `html`    | `filename` (the page), `sync`, `controls`, `interactive`, and when given `assets` (`[{ "path", "filename" }]`, one attachment each), `duration` and `poster_at` |
 
+A video (`file` or `url`) or `html` item given `keyframes:` also carries `keyframes` (seconds).
+
 ```json
 {
   "kind": "file",
@@ -228,11 +231,11 @@ alongside the source.
 
 | Framework   | Source                                                                                                                                | Compiled PDF                                                                                                         |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| Plain Typst | [`examples/plain/example.typ`](https://github.com/benedict-armstrong/presio-typst-package/blob/v0.3.0/examples/plain/example.typ)     | [`example.pdf`](https://github.com/benedict-armstrong/presio-typst-package/blob/v0.3.0/examples/plain/example.pdf)   |
-| polylux     | [`examples/polylux/example.typ`](https://github.com/benedict-armstrong/presio-typst-package/blob/v0.3.0/examples/polylux/example.typ) | [`example.pdf`](https://github.com/benedict-armstrong/presio-typst-package/blob/v0.3.0/examples/polylux/example.pdf) |
-| HTML animations | [`examples/html-animation/example.typ`](https://github.com/benedict-armstrong/presio-typst-package/blob/v0.3.0/examples/html-animation/example.typ) | [`example.pdf`](https://github.com/benedict-armstrong/presio-typst-package/blob/v0.3.0/examples/html-animation/example.pdf) |
-| Workshop (touying, viewers drive) | [`examples/workshop/example.typ`](https://github.com/benedict-armstrong/presio-typst-package/blob/v0.3.0/examples/workshop/example.typ) | [`example.pdf`](https://github.com/benedict-armstrong/presio-typst-package/blob/v0.3.0/examples/workshop/example.pdf) |
-| touying     | [`examples/touying/example.typ`](https://github.com/benedict-armstrong/presio-typst-package/blob/v0.3.0/examples/touying/example.typ) | [`example.pdf`](https://github.com/benedict-armstrong/presio-typst-package/blob/v0.3.0/examples/touying/example.pdf) |
+| Plain Typst | [`examples/plain/example.typ`](https://github.com/benedict-armstrong/presio-typst-package/blob/v0.4.0/examples/plain/example.typ)     | [`example.pdf`](https://github.com/benedict-armstrong/presio-typst-package/blob/v0.4.0/examples/plain/example.pdf)   |
+| polylux     | [`examples/polylux/example.typ`](https://github.com/benedict-armstrong/presio-typst-package/blob/v0.4.0/examples/polylux/example.typ) | [`example.pdf`](https://github.com/benedict-armstrong/presio-typst-package/blob/v0.4.0/examples/polylux/example.pdf) |
+| HTML animations | [`examples/html-animation/example.typ`](https://github.com/benedict-armstrong/presio-typst-package/blob/v0.4.0/examples/html-animation/example.typ) | [`example.pdf`](https://github.com/benedict-armstrong/presio-typst-package/blob/v0.4.0/examples/html-animation/example.pdf) |
+| Workshop (touying, viewers drive) | [`examples/workshop/example.typ`](https://github.com/benedict-armstrong/presio-typst-package/blob/v0.4.0/examples/workshop/example.typ) | [`example.pdf`](https://github.com/benedict-armstrong/presio-typst-package/blob/v0.4.0/examples/workshop/example.pdf) |
+| touying     | [`examples/touying/example.typ`](https://github.com/benedict-armstrong/presio-typst-package/blob/v0.4.0/examples/touying/example.typ) | [`example.pdf`](https://github.com/benedict-armstrong/presio-typst-package/blob/v0.4.0/examples/touying/example.pdf) |
 
 Rebuild with `typst compile --root . examples/<framework>/example.typ examples/<framework>/example.pdf` from the repo root. The `--root .` flag is required so the file-`path` sandbox can resolve `demo.gif`.
 

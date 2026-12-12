@@ -2,7 +2,7 @@
 //
 // Compile with: typst compile --root . examples/html-animation/example.typ
 // Or as a web page: typst compile --root . --features html --format html examples/html-animation/example.typ
-#import "@preview/presio:0.3.0": media, speaker-notes
+#import "@preview/presio:0.4.0": media, speaker-notes
 
 #set page(width: 960pt, height: 540pt, margin: 40pt)
 #set text(size: 20pt)
