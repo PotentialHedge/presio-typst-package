@@ -251,6 +251,7 @@
   interactive: true,
   duration: none,
   poster-at: none,
+  keyframes: (),
 ) = (
   layout(container => context {
     // Use the physical page (`here().page()`), not the logical page counter.
@@ -386,6 +387,11 @@
       autoplay: autoplay,
       loop: loop,
     )
+    assert(
+      keyframes.len() == 0 or kind == "html" or (kind in ("file", "url") and mime.starts-with("video/")),
+      message: "presio.media: `keyframes` only apply to a video file or an HTML animation",
+    )
+    let meta = if keyframes.len() > 0 { meta + (keyframes: keyframes) } else { meta }
     let meta-with-source = if kind == "file" {
       meta + (filename: media-filename)
     } else if kind == "html" {
@@ -480,6 +486,15 @@
 //     Default: near the end, or 2 s in when it has no set length. The PDF
 //     itself shows `placeholder`.
 //
+// `keyframes` (video files and HTML animations): moments, in seconds, that
+// the presenter's next / previous step through before changing slide, like
+// builds. Next plays on to the next keyframe and stops there (pressed while
+// it plays, it skips straight there); after the last, it plays the rest and
+// the next press moves on. Previous goes back to the keyframe before. An
+// HTML animation can declare its own in the page instead:
+// `<meta name="presio-keyframes" content="2, 4">`, or `presio.keyframes([2, 4])`
+// from its script. Ones given here win.
+//
 // Exported to HTML (`typst compile --features html --format html`), media
 // becomes the real thing on the page: the animation in a sandboxed <iframe>
 // (with its controls), a <video>, an image, or a YouTube / Vimeo embed.
@@ -498,6 +513,7 @@
   interactive: true,
   duration: none,
   poster-at: none,
+  keyframes: (),
 ) = context {
   assert(
     sync in ("presenter", "independent"),
@@ -510,6 +526,10 @@
   assert(
     poster-at == none or (type(poster-at) in (int, float) and poster-at >= 0),
     message: "presio.media: `poster-at` must be a number of seconds >= 0",
+  )
+  assert(
+    type(keyframes) == array and keyframes.all(k => type(k) in (int, float) and k > 0),
+    message: "presio.media: `keyframes` must be an array of seconds > 0",
   )
   if target() == "html" {
     _media-html(
@@ -542,6 +562,7 @@
       interactive: interactive,
       duration: duration,
       poster-at: poster-at,
+      keyframes: keyframes,
     )
   }
 }
